@@ -1,0 +1,6 @@
+.vercel
+.env*
+clave_openai.txt
+*.key
+__pycache__/
+node_modules/

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b1340">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/cartas2.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/img/despertar_ajolumbre.webp">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js"}}</script>
+<title>Criaturas TCG · Tu tienda de cartas</title>
+</head>
+<body>
+<div id="game"></div>
+<div id="look"></div>
+<div id="joy"><div id="knob"></div></div>
+
+<div id="hud">
+  <div id="tl">
+    <div class="pill"><div id="shopTitle"></div><div id="clock"></div></div>
+    <div class="pill" id="queueInfo"></div>
+  </div>
+  <div id="tr">
+    <div class="pill" id="moneyBox"><div id="money">$0</div><div id="lvlRow">Nv <b id="lvl">1</b><div id="xpbar"><div id="xpfill"></div></div></div></div>
+    <button id="phoneBtn" aria-label="Teléfono">📱<span id="phoneDot" hidden></span></button>
+  </div>
+  <div id="cross"></div>
+  <button id="abrirDia" hidden>☀️ Abrir la tienda</button>
+  <button id="acoNoche" class="sec" hidden>🛠️ Acomodar muebles</button>
+  <div id="acoBar" hidden><span id="acoTxt"></span><div class="aco-btns"><button id="acoGirar" class="sec">↻ Girar</button><button id="acoColocar">✔ Colocar</button><button id="acoCancelar" class="sec">✖ Cancelar</button><button id="acoSalir">Terminar</button></div></div>
+  <div id="actWrap"><div id="actLabel"></div><button id="actBtn" aria-label="Interactuar">✋</button></div>
+  <div id="tut" class="pill" hidden></div>
+  <div id="rotate" class="pill">↻ Gira tu cel para jugar mejor</div>
+</div>
+
+<div id="toasts"></div>
+
+<div id="phone" hidden>
+  <div class="phoneCase">
+    <div class="phoneTop"><button id="phoneBack" class="sec" hidden>‹ Inicio</button><b id="phoneTitle">📱 Mi teléfono</b><button id="phoneClose">Cerrar</button></div>
+    <div class="tabs">
+      <button data-tab="diario">🎯 Diario</button>
+      <button data-tab="pedidos">📦 Pedidos</button>
+      <button data-tab="precios">🏷️ Precios</button>
+      <button data-tab="sobres">✨ Abrir sobres</button>
+      <button data-tab="album">📒 Álbum y gradeo</button>
+      <button data-tab="mesa">🃏 Mesa</button>
+      <button data-tab="juego">⚔️ Juego</button>
+      <button data-tab="show">🎪 Card Show</button>
+      <button data-tab="tienda">🛠️ Mejoras</button>
+    </div>
+    <div id="phoneBody"></div>
+  </div>
+</div>
+
+<div id="gradeo" class="modal" hidden>
+  <div class="panel gr-panel">
+    <div class="gr-top"><h2>🏅 Mandar a gradear</h2><button id="grCerrar" class="sec">Cerrar</button></div>
+    <div class="gr-body"><div id="grCarta" class="gr-carta"></div><div class="gr-der"><div id="grTiers"></div><div id="grTabla" class="gr-tabla"></div></div></div>
+  </div>
+</div>
+
+<div id="gradeRes" class="modal" hidden>
+  <div class="gres">
+    <div class="gres-tit">📬 ¡Regresó tu carta gradeada!</div>
+    <div class="slab"><div class="slab-lbl"><span class="slab-logo"><img src="/img/tienda3d/logo_gradeo.webp" alt=""></span><span id="grNom"></span><b id="grNota">?</b></div><div id="grSlabCarta" class="slab-carta"></div></div>
+    <div id="grTexto" class="gres-txt"></div>
+    <div class="gres-acc"><button id="grVitrina">A la vitrina</button><button id="grVender" class="sec">Vender ya</button></div>
+  </div>
+</div>
+
+<div id="duelo" hidden>
+  <div class="du-top"><b id="duRival"></b><span id="duScore"></span><button id="duSalir" class="sec">Rendirse</button></div>
+  <div class="du-arena"><div class="du-lado"><div class="du-tag">Tú</div><div id="duMine" class="du-slot"></div><div id="duPMine" class="du-poder"></div></div>
+    <div id="duMsg" class="du-msg"></div>
+    <div class="du-lado"><div class="du-tag" id="duTagR">Rival</div><div id="duTheirs" class="du-slot"></div><div id="duPTheirs" class="du-poder"></div></div></div>
+  <div id="duHand" class="du-hand"></div>
+</div>
+
+<div id="racha" class="modal" hidden>
+  <div class="panel racha-panel">
+    <h2>🎁 Recompensa diaria</h2>
+    <p id="rachaTxt" class="muted"></p>
+    <div id="rachaDias" class="racha-dias"></div>
+    <button id="rachaOk" style="width:100%">Cobrar</button>
+  </div>
+</div>
+
+<div id="trato" class="modal" hidden>
+  <div class="panel trato-panel">
+    <div class="tr-top"><b id="trTitulo"></b><button id="trCerrar" class="sec">Cerrar</button></div>
+    <div class="tr-body"><div id="trItem" class="tr-item"></div><div class="tr-der"><div id="trInfo"></div><div id="trMsg" class="tr-msg"></div><div id="trAcc" class="tr-acc"></div></div></div>
+  </div>
+</div>
+
+<div id="csHoy" class="modal" hidden>
+  <div class="panel" style="text-align:center"><h2 id="csHoyTit">🎪 ¡Hoy es el Card Show!</h2><img id="csGafete" src="/img/cardshow/gafete_expositor.webp" alt="" onerror="this.remove()" style="width:120px;border-radius:10px;margin:0 auto 6px;display:block;box-shadow:0 6px 18px #000a"><p id="csHoyTxt"></p>
+    <div class="pie"><button id="csIr" style="width:100%">¡Vámonos! 🚐</button><button id="csMaleta" class="sec" style="width:100%;margin-top:8px">🧳 Revisar mi maleta</button><button id="csNoIr" class="sec" style="width:100%;margin-top:8px">No ir (pierdes la inscripción)</button></div></div>
+</div>
+
+<div id="csRes" class="modal" hidden>
+  <div class="panel"><h2>🎪 Resumen del Card Show</h2><div id="csResBody"></div><br><div class="pie"><button id="csVolver" style="width:100%">Volver a mi tienda 🏪</button></div></div>
+</div>
+
+<div id="cobro" hidden>
+  <div class="cb-panel">
+    <div class="cb-pantalla">
+      <div><span>Total</span><b id="cbTotal">$0</b></div>
+      <div><span>Te pagó</span><b id="cbPago">$0</b></div>
+      <div class="cb-dest"><span>Cambio</span><b id="cbCambio">$0</b></div>
+    </div>
+    <div id="cbEscaneo" class="solo-escanear"></div>
+    <div class="solo-tarjeta cb-terminal"><div class="cb-term-izq"><div class="cb-term-pant" id="cbTerm">$0</div><div id="cbTermMsg"></div><button id="cbCobrarT">💳 Cobrar</button></div><div id="cbTeclas" class="cb-teclas"></div></div>
+    <div class="cb-dado solo-efectivo">Vas dando: <b id="cbDado">$0</b> · <span id="cbFalta"></span></div>
+    <div id="cbDenoms" class="cb-denoms solo-efectivo"></div>
+    <div class="cb-acc solo-efectivo"><button id="cbBorrar" class="sec">Borrar</button><button id="cbOk">Entregar cambio</button></div>
+  </div>
+</div>
+
+<div id="opening" hidden>
+  <div class="muted" id="openHint">Toca el sobre para abrirlo</div>
+  <div id="openPack" class="sobre" hidden></div>
+  <div id="openCards"></div>
+  <div id="openTotal"></div>
+  <div class="openBtns"><button id="revealAll" class="sec">Saltar ⏭</button><button id="openDone">📒 Al álbum</button></div>
+  <div id="openFx"></div>
+</div>
+
+<div id="carpetaFull" hidden></div>
+<div id="nivelUp" hidden>
+  <div id="nvFx"></div>
+  <div class="nv-tarjeta">
+    <div class="nv-estrella">⭐</div>
+    <div class="nv-sub">¡Subiste de nivel!</div>
+    <h2>Nivel <b id="nvNum">2</b></h2>
+    <div id="nvPremio" class="nv-premio"></div>
+    <div id="nvDesb" class="nv-desb"></div>
+    <div id="nvProx" class="nv-prox"></div>
+    <button id="nvOk">¡A darle! 🚀</button>
+  </div>
+</div>
+<div id="summary" class="modal" hidden>
+  <div class="panel"><h2>🌙 Fin del día</h2><div id="sumBody"></div><br><div class="pie"><button id="prepNoche" style="width:100%">🌙 Preparar la tienda (resurtir antes de abrir)</button><button id="nextDay" class="sec" style="width:100%;margin-top:8px">Abrir el siguiente día de una vez ☀️</button></div></div>
+</div>
+
+<div id="start" class="modal">
+  <div class="panel">
+    <h1>Tienda TCG</h1>
+    <img class="portada" src="/img/tienda/portada_set_origen.webp" alt="">
+    <div class="muted">Set Origen · 206 cartas</div>
+    <input id="shopName" maxlength="24" placeholder="Nombre de tu tienda" value="">
+    <button id="startBtn">Abrir mi tienda</button>
+    <div class="howto">
+      <b>Cómo se juega</b><br>
+      📦 Carga cajas de la zona amarilla y surte los estantes.<br>
+      🧍 Los clientes entran, toman sobres y se forman en la caja.<br>
+      💵 Ve a la caja y cóbrales antes de que se desesperen.<br>
+      📱 Con el teléfono pides producto, pones precios, abres sobres y mandas cartas a gradear.<br>
+      🏅 Las cartas gradeadas van a la vitrina y los coleccionistas pagan bien por ellas.
+    </div>
+  </div>
+</div>
+<script>if(matchMedia('(pointer: coarse)').matches)document.body.classList.add('touch');</script>
+<script src="/datos.js"></script>
+<script src="/cartas2.js"></script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

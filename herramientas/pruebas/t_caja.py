@@ -1,0 +1,65 @@
+import asyncio, sys, math
+from playwright.async_api import async_playwright
+URL=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4191/'
+OK=[]
+def check(n,c,x=''): OK.append(c); print(('✅' if c else '❌'), n, x)
+AIM='''([px,pz,tx,ty,tz])=>{const g=__game; g.tp(px,pz); const dx=tx-px, dz=tz-pz; g.setLook(Math.atan2(-dx,-dz), Math.atan2(ty-1.6, Math.hypot(dx,dz)));}'''
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'])
+        ctx = await b.new_context(viewport={'width':844,'height':390}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        pg = await ctx.new_page(); errs=[]
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.evaluate('()=>{localStorage.clear(); localStorage.setItem("criaturasTCG_temporada","ninguna")}'); await pg.reload(); await pg.wait_for_timeout(300)
+        await pg.click('#startBtn'); await pg.wait_for_timeout(800)
+        await pg.evaluate('()=>{const S=__game.S; S.tutorial=5; S.racha.cobrado=true; S.shelves[0].count=0; S.shelves[0].type=null}')
+        d = await pg.evaluate('()=>[__game.DELIVERY.x,__game.DELIVERY.z]')
+        await pg.evaluate(AIM, [d[0]+1.0, d[1]-0.5, d[0]-0.6, 0.3, d[1]-0.5]); await pg.wait_for_timeout(400)
+        lbl = await pg.inner_text('#actLabel')
+        await pg.evaluate('()=>__game.act()'); await pg.wait_for_timeout(300)
+        c0 = await pg.evaluate('()=>__game.player.carrying && __game.player.carrying.count')
+        check('Cargas la caja de la zona amarilla', bool(c0), f'{lbl} → {c0}')
+        await pg.evaluate(AIM, [-3.2, -2.75, -3.2, 0.9, -4.4]); await pg.wait_for_timeout(500)
+        lbl2 = await pg.inner_text('#actLabel')
+        st = await pg.evaluate('()=>({f:__game.fantasma.visible, hijos:__game.heldBox.children[0]?.children.length})')
+        check('Frente al estante: la caja se abre y se ilumina el hueco', st['f'] and st['hijos']>8 and 'Acomodar' in lbl2, f'{lbl2} {st}')
+        await pg.screenshot(path='/tmp/shots/C1_abierta.png')
+        await pg.evaluate('()=>__game.act()'); await pg.wait_for_timeout(200)
+        s1 = await pg.evaluate('()=>[__game.S.shelves[0].count, __game.player.carrying.count]')
+        check('Un toque = un sobre al estante', s1==[1, c0-1], str(s1))
+        await pg.locator('#actBtn').dispatch_event('pointerdown'); await pg.wait_for_timeout(1100); await pg.locator('#actBtn').dispatch_event('pointerup')
+        await pg.wait_for_timeout(200)
+        s2 = await pg.evaluate('()=>[__game.S.shelves[0].count, __game.player.carrying && __game.player.carrying.count]')
+        check('Mantener presionado surte rápido', s2[0]>=5, str(s2))
+        await pg.screenshot(path='/tmp/shots/C2_surtiendo.png')
+        for k in range(20):
+            await pg.evaluate('()=>__game.act()')
+        await pg.wait_for_timeout(400)
+        s3 = await pg.evaluate('()=>[__game.S.shelves[0].count, __game.player.carrying && __game.player.carrying.count]')
+        lbl3 = await pg.inner_text('#actLabel')
+        check('La caja queda vacía y pide tirarla', s3[1]==0 and 'vacía' in lbl3, f'{s3} {lbl3}')
+        await pg.screenshot(path='/tmp/shots/C3_vacia.png')
+        bx = await pg.evaluate('()=>[__game.BIN.x,__game.BIN.z]')
+        await pg.evaluate(AIM, [bx[0]+0.2, bx[1]-1.4, bx[0], 0.5, bx[1]]); await pg.wait_for_timeout(500)
+        lbl4 = await pg.inner_text('#actLabel')
+        await pg.screenshot(path='/tmp/shots/C4_contenedor.png')
+        await pg.evaluate('()=>__game.act()'); await pg.wait_for_timeout(600)
+        s4 = await pg.evaluate('()=>[__game.player.carrying, __game.S.cajasTiradas]')
+        check('Tiras la caja vacía en el contenedor', s4[0] is None and s4[1]==1, f'{lbl4} {s4}')
+        # repartidor
+        n0 = await pg.evaluate('()=>__game.S.floorBoxes.length')
+        await pg.evaluate('()=>__game.pendingDeliveries.push({type:"origen",t:0.05,n:10})'); await pg.wait_for_timeout(400)
+        rep = await pg.evaluate('()=>__game.repartidores.length')
+        await pg.evaluate(AIM, [1.5, 2.0, 0, 1.2, 5.5]); await pg.wait_for_timeout(1300)
+        await pg.screenshot(path='/tmp/shots/C5_repartidor.png')
+        for t in range(30):
+            await pg.wait_for_timeout(300)
+            if not await pg.evaluate('()=>__game.S.floorBoxes.some(b=>b.llegando)'): break
+        n1 = await pg.evaluate('()=>__game.S.floorBoxes.length')
+        check('El repartidor entra y deja la caja en la zona amarilla', rep==1 and n1==n0+1, f'{rep} {n0}->{n1}')
+        await pg.evaluate(AIM, [d[0]+1.6, d[1]-0.2, d[0], 0.4, d[1]]); await pg.wait_for_timeout(600)
+        await pg.screenshot(path='/tmp/shots/C6_entrega.png')
+        check('Sin errores de JavaScript', not errs, str(errs[:3]))
+        print('RESULTADO', sum(OK), '/', len(OK))
+        await b.close()
+asyncio.run(main())

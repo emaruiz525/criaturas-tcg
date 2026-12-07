@@ -1,0 +1,184 @@
+/* ===== Carta v2 · diseño premium (propuesta) =====
+   Ideas de TCG reales: marco de metal según rareza (bronce, plata, oro), símbolo de rareza fijo,
+   marco limpio y constante, arte completo para las rarezas altas, foil solo en partes, estadísticas. */
+@font-face{font-family:"Lilita";src:url(fuentes/lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cinzel";src:url(fuentes/cinzel900.woff2) format("woff2");font-weight:900;font-display:swap}
+
+.c2{--el:#ff6b3d;--m1:#f3d2a8;--m2:#b0743f;--m3:#5c3417;--mx:50%;--my:50%;--tilt:0;
+  position:relative;aspect-ratio:63/88;container-type:inline-size;border-radius:4.6%/3.3%;--ins:2.15% 3%;transform-style:preserve-3d;user-select:none;-webkit-user-select:none;
+  background:
+    linear-gradient(135deg,var(--m1) 0%,var(--m2) 22%,var(--m3) 46%,var(--m2) 60%,var(--m1) 78%,var(--m2) 100%);
+  box-shadow:0 6px 18px #000a,inset 0 0 0 1px #ffffff66,inset 0 0 0 2px #00000033;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* metales por rareza */
+.c2.m-bronce{--m1:#f6d3a6;--m2:#b97a43;--m3:#5a3216}
+.c2.m-plata{--m1:#ffffff;--m2:#aeb7c7;--m3:#4f586b}
+.c2.m-oro{--m1:#fff3c4;--m2:#e2b13c;--m3:#7a5310}
+.c2.m-brasa{--m1:#ffd59a;--m2:#e2542b;--m3:#5a0e08}
+.c2.m-piedra{--m1:#e9e3d2;--m2:#9c9178;--m3:#4a4232}
+
+.c2 .pan{position:absolute;inset:var(--ins);border-radius:3cqw;overflow:hidden;display:flex;flex-direction:column;
+  background:
+    radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--el) 55%,#000) 0%,color-mix(in srgb,var(--el) 18%,#0c0f18) 55%,#0a0c14 100%);
+  box-shadow:inset 0 0 0 .45cqw #00000080}
+/* patrón tipo talavera, muy sutil */
+.c2 .pan::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,transparent 30%,#fff 31% 34%,transparent 35%) 0 0/8cqw 8cqw,
+    radial-gradient(circle at 50% 50%,#fff 0 6%,transparent 7%) 4cqw 4cqw/8cqw 8cqw}
+
+/* cabecera: costo, nombre, elemento */
+.c2 .cab{position:relative;z-index:3;display:flex;align-items:center;gap:2cqw;padding:2.6cqw 2.8cqw 2cqw}
+.c2 .costo{flex-shrink:0;width:9cqw;height:9cqw;border-radius:50%;display:grid;place-items:center;font-family:Lilita,system-ui;font-size:6cqw;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#ffffffaa,transparent 40%),radial-gradient(circle,var(--el),color-mix(in srgb,var(--el) 40%,#000));
+  box-shadow:0 0 0 .6cqw var(--m2),0 .6cqw 1.5cqw #0008;text-shadow:0 .4cqw .6cqw #000a}
+.c2 .nomb{flex:1;min-width:0}
+.c2 .nom{font-family:Lilita,system-ui;font-size:8.6cqw;line-height:.95;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 .5cqw 0 #0007,0 0 2cqw #0006;letter-spacing:.1cqw}
+.c2 .sub{display:block;font-size:3.9cqw;font-weight:800;color:#ffffffc0;letter-spacing:.3cqw;text-transform:uppercase;margin-top:.8cqw}
+.c2 .gema{flex-shrink:0;width:10.5cqw;height:11.5cqw;display:grid;place-items:center;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:linear-gradient(160deg,#ffffffcc 0%,var(--el) 35%,color-mix(in srgb,var(--el) 45%,#000) 100%)}
+.c2 .gema svg{width:62%;height:62%;fill:#fff;stroke:#fff;filter:drop-shadow(0 .4cqw .4cqw #0007)}
+
+/* ventana del arte con marco de metal */
+.c2 .ven{position:relative;z-index:2;margin:0 2.8cqw;aspect-ratio:1/.8;border-radius:2cqw;padding:.9cqw;
+  background:linear-gradient(135deg,var(--m1),var(--m2) 40%,var(--m3) 60%,var(--m1));box-shadow:0 .8cqw 1.6cqw #0009}
+.c2 .ven .arte{position:absolute;inset:.9cqw;border-radius:1.4cqw;overflow:hidden;background:#000}
+.c2 .ven img{width:100%;height:100%;object-fit:cover;display:block}
+.c2 .ven .arte::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 3cqw #000a;border-radius:inherit}
+
+/* estadísticas */
+.c2 .stats{position:relative;z-index:3;display:flex;justify-content:center;gap:1.6cqw;margin:-3.4cqw 4cqw 0}
+.c2 .st{display:flex;align-items:center;gap:.8cqw;padding:.7cqw 2.2cqw .7cqw 1cqw;border-radius:99px;background:#0b0e16ee;
+  box-shadow:0 0 0 .45cqw var(--m2),0 .6cqw 1.2cqw #0009;font-family:Lilita,system-ui;font-size:5.4cqw;color:#fff}
+.c2 .st i{width:5.6cqw;height:5.6cqw;border-radius:50%;display:grid;place-items:center}
+.c2 .st i svg{width:72%;height:72%;fill:#fff}
+.c2 .st.atk i{background:#ef4444}.c2 .st.def i{background:#16a34a}.c2 .st.vid i{background:#2563eb}
+
+/* caja de texto clara, como carta impresa */
+.c2 .txtc{position:relative;z-index:2;flex:1;margin:2cqw 2.8cqw 0;border-radius:1.6cqw;padding:2cqw 2.6cqw;overflow:hidden;
+  background:linear-gradient(180deg,#fbf5e6,#efe3c6);color:#2a2116;box-shadow:inset 0 0 0 .4cqw #00000022,0 .6cqw 1.2cqw #0007}
+.c2 .txtc::before{content:"";position:absolute;left:0;right:0;top:0;height:.9cqw;background:linear-gradient(90deg,var(--el),color-mix(in srgb,var(--el) 50%,#fff),var(--el))}
+.c2 .efe{font-size:3.9cqw;line-height:1.25}
+.c2 .efe b{font-weight:900;color:color-mix(in srgb,var(--el) 70%,#000)}
+.c2 .sab{font-size:3.6cqw;line-height:1.25;font-style:italic;color:#5d503b;margin-top:1.2cqw;border-top:.3cqw solid #0000001a;padding-top:1cqw}
+
+/* pie: número, set, rareza */
+.c2 .pie{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:1.6cqw 3cqw 2.2cqw;
+  font-size:3.6cqw;font-weight:900;color:#ffffffcc;letter-spacing:.2cqw}
+.c2 .set{display:flex;align-items:center;gap:1.2cqw}
+.c2 .set em{font-style:normal;width:4.6cqw;height:4.6cqw;border-radius:50%;display:grid;place-items:center;font-size:2.8cqw;color:#3a2405;
+  background:linear-gradient(135deg,#fff3c4,#e2b13c 50%,#7a5310);box-shadow:0 0 0 .3cqw #0006}
+.c2 .rz{display:flex;align-items:center;gap:1cqw}
+.c2 .rz s{text-decoration:none;font-size:5cqw;line-height:1;background:linear-gradient(135deg,var(--m1),var(--m2) 50%,var(--m3));
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .3cqw 0 #000a)}
+
+/* foil y luz (se mueven con la inclinación) */
+.c2 .foil,.c2 .brillo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6}
+.c2 .brillo{background:radial-gradient(circle at var(--mx) var(--my),#ffffff55,transparent 45%);opacity:calc(.15 + var(--tilt)*.6);mix-blend-mode:soft-light}
+.c2 .foil{opacity:0;mix-blend-mode:color-dodge;
+  background:
+    repeating-linear-gradient(115deg,#ff4fa355 0%,#ffd24f55 4%,#4fffb055 8%,#4fb3ff55 12%,#b04fff55 16%,#ff4fa355 20%),
+    radial-gradient(circle at var(--mx) var(--my),#fff8,transparent 50%);
+  background-size:300% 300%,100% 100%;background-position:var(--mx) var(--my),0 0}
+
+/* ===== Rarezas ===== */
+/* común / poco común / rara: marco estándar; la rara lleva un poco de foil solo en el arte */
+.c2.q-rara .ven .arte::before{content:"";position:absolute;inset:0;z-index:2;mix-blend-mode:color-dodge;opacity:calc(.12 + var(--tilt)*.35);
+  background:repeating-linear-gradient(115deg,#ff4fa344 0%,#ffd24f44 5%,#4fffb044 10%,#4fb3ff44 15%,#ff4fa344 20%);background-size:300% 300%;background-position:var(--mx) var(--my)}
+
+/* lugar: arte horizontal grande, sin estadísticas */
+.c2.t-lugar .ven{aspect-ratio:1/1.05}
+.c2.t-lugar .stats{display:none}
+
+/* despertar: el arte ocupa casi todo, marco brasa con energía */
+.c2.q-despertar .ven{flex:1 1 0;min-height:0;aspect-ratio:auto;margin-bottom:0}
+.c2.q-despertar .pan{box-shadow:inset 0 0 0 .45cqw #00000080,inset 0 0 6cqw color-mix(in srgb,var(--el) 70%,transparent)}
+.c2.q-despertar .txtc{flex:0 0 auto;max-height:22cqw}
+.c2.q-despertar .liston{position:absolute;z-index:7;top:6.5cqw;right:-9cqw;transform:rotate(38deg);width:42cqw;text-align:center;
+  font-family:Lilita,system-ui;font-size:4cqw;letter-spacing:.6cqw;color:#fff;padding:.8cqw 0;background:linear-gradient(90deg,#b11d0e,#ff8a3d,#b11d0e);box-shadow:0 .6cqw 1.2cqw #0008}
+.c2.q-despertar .foil{opacity:calc(.12 + var(--tilt)*.3)}
+
+/* arte especial y mítica arte especial: arte completo sin marco (como las ilustraciones especiales) */
+.c2.full{--ins:0;background:#000}
+.c2.full .pan{border-radius:inherit;background:#000}
+.c2.full .ven{position:absolute;inset:0;margin:0;padding:0;border-radius:0;aspect-ratio:auto;background:none;box-shadow:none}
+.c2.full .ven .arte{border-radius:0;inset:0}
+.c2.full .ven .arte::after{box-shadow:none;background:linear-gradient(#000b 0%,#0000 24%,#0000 58%,#000c 100%)}
+.c2.full .pan::after{content:"";position:absolute;inset:2.2cqw;border-radius:3cqw;z-index:4;pointer-events:none;
+  box-shadow:0 0 0 .5cqw var(--m2),inset 0 0 0 .2cqw #fff6}
+.c2.full .cab{padding:4.4cqw 5cqw 0}
+.c2.full .stats{position:absolute;left:0;right:0;bottom:24cqw;margin:0}
+.c2.full .txtc{position:absolute;left:4.6cqw;right:4.6cqw;bottom:9.5cqw;margin:0;flex:none;padding:1.6cqw 2.4cqw;
+  background:#ffffff1f;color:#fff;backdrop-filter:blur(2cqw);-webkit-backdrop-filter:blur(2cqw);box-shadow:inset 0 0 0 .3cqw #ffffff55}
+.c2.full .txtc::before{display:none}
+.c2.full .efe{font-size:3.7cqw}.c2.full .efe b{color:#ffd88a}.c2.full .sab{display:none}
+.c2.full .pie{position:absolute;left:0;right:0;bottom:0;padding:0 5.4cqw 4cqw}
+.c2.full .foil{opacity:calc(.22 + var(--tilt)*.45);
+  background:
+    repeating-linear-gradient(45deg,#ffffff18 0 .35cqw,transparent .35cqw 1.4cqw),
+    repeating-linear-gradient(115deg,#ff4fa355 0%,#ffd24f55 4%,#4fffb055 8%,#4fb3ff55 12%,#b04fff55 16%,#ff4fa355 20%),
+    radial-gradient(circle at var(--mx) var(--my),#fff9,transparent 45%);
+  background-size:auto,300% 300%,100% 100%;background-position:0 0,var(--mx) var(--my),0 0}
+
+/* día de muertos: arte completo con borde de papel picado en foil naranja y rosa */
+.c2.q-dia_de_muertos{--ins:2.43% 3.4%;background:
+    radial-gradient(circle,#0000 34%,#0006 36%) 0 0/5.5% 3.94%,
+    linear-gradient(135deg,#ffb000,#ff4fa3 35%,#7b3fe4 65%,#ff8a1f)}
+.c2.q-dia_de_muertos .pan{border-radius:3cqw}
+.c2.q-dia_de_muertos .pan::after{inset:1.4cqw;box-shadow:0 0 0 .4cqw #ffd24f,inset 0 0 0 .2cqw #fff6}
+.c2 .papel{position:absolute;top:0;left:0;right:0;height:7cqw;z-index:5;display:flex}
+.c2 .papel span{flex:1;clip-path:polygon(0 0,100% 0,100% 70%,85% 100%,70% 70%,50% 100%,30% 70%,15% 100%,0 70%)}
+.c2 .papel span:nth-child(5n+1){background:#ff4fa3}.c2 .papel span:nth-child(5n+2){background:#ffb000}.c2 .papel span:nth-child(5n+3){background:#7b3fe4}.c2 .papel span:nth-child(5n+4){background:#22c3a6}.c2 .papel span:nth-child(5n+5){background:#ff6b3d}
+.c2.q-dia_de_muertos .cab{padding-top:8.5cqw}
+
+/* mítica: marco de oro grueso con ornamentos y brillo que recorre */
+.c2.q-mitica,.c2.q-mitica_arte_especial{--ins:3% 4.2%;--m1:#fff6d0;--m2:#e9b949;--m3:#6e4708}
+.c2.q-mitica::before,.c2.q-mitica_arte_especial::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:7;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,#ffffffaa 48%,transparent 60%) no-repeat;background-size:250% 100%;animation:brilloMit 3.2s ease-in-out infinite;mix-blend-mode:overlay}
+@keyframes brilloMit{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.c2 .orn{position:absolute;z-index:8;width:7cqw;height:7cqw;pointer-events:none;
+  background:linear-gradient(135deg,#fff6d0,#e9b949 45%,#6e4708);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 1cqw #fff8)}
+.c2 .orn.a{left:.8cqw;top:.8cqw}.c2 .orn.b{right:.8cqw;top:.8cqw}.c2 .orn.c{left:.8cqw;bottom:.8cqw}.c2 .orn.d{right:.8cqw;bottom:.8cqw}
+.c2 .cresta{position:absolute;z-index:8;top:0;left:50%;transform:translateX(-50%);padding:.6cqw 4cqw 1cqw;border-radius:0 0 3cqw 3cqw;
+  font-family:Cinzel,serif;font-weight:900;font-size:3.6cqw;letter-spacing:.8cqw;color:#3a2405;background:linear-gradient(180deg,#fff6d0,#e9b949);box-shadow:0 .6cqw 1.2cqw #0008}
+.c2.q-mitica .nom,.c2.q-mitica_arte_especial .nom{font-family:Cinzel,serif;font-weight:900;font-size:7.4cqw;letter-spacing:.2cqw}
+.c2.q-mitica .cab{padding-top:5cqw}
+.c2.q-mitica .ven{flex:1 1 0;min-height:0;aspect-ratio:auto}
+.c2.q-mitica .txtc{flex:0 0 auto}
+.c2.q-mitica .foil{opacity:calc(.18 + var(--tilt)*.4)}
+.c2.q-mitica_arte_especial .pan::after{box-shadow:0 0 0 .5cqw #fff6d0,inset 0 0 0 .2cqw #fff6}
+
+/* familia (trofeo) */
+.c2.q-trofeo .liston{position:absolute;z-index:7;left:0;right:0;top:50%;text-align:center;font-family:Cinzel,serif;font-weight:900;font-size:4.4cqw;letter-spacing:1cqw;
+  color:#3a2405;padding:1cqw 0;background:linear-gradient(90deg,transparent,#fff3c4ee 15%,#e2b13c 50%,#fff3c4ee 85%,transparent)}
+
+/* brillante: foil arcoíris en el MARCO y la caja, no en el arte (como un reverse holo) */
+.c2.brill{background:conic-gradient(from var(--ang2,0deg) at var(--mx) var(--my),#ff4fa3,#ffd24f,#4fffb0,#4fb3ff,#b04fff,#ff4fa3)}
+.c2.brill .txtc{background:linear-gradient(115deg,#fdf2ff,#e9f9ff 40%,#fff9e6 70%,#f0fff6)}
+.c2.brill .pie::after{content:"✦ BRILLANTE";position:absolute;left:50%;transform:translateX(-50%);color:#fff;text-shadow:0 0 1.5cqw #fff}
+
+/* miniaturas: en tamaños chicos se ocultan textos y estadísticas, como en las apps de colección */
+@container (max-width:130px){
+  .c2 .txtc,.c2 .sab,.c2 .stats,.c2 .sub,.c2 .set span,.c2 .liston,.c2 .cresta{display:none}
+  .c2 .ven{flex:1;aspect-ratio:auto;margin-bottom:2cqw}
+  .c2 .nom{font-size:11cqw}.c2 .costo{display:none}
+  .c2 .pie{font-size:6cqw}.c2 .rz s{font-size:8cqw}
+}
+
+/* ajustes */
+@container (max-width:240px){.c2 .sab{display:none}}
+.c2.q-despertar .sab{display:none}
+.c2.q-mitica_arte_especial{background:linear-gradient(135deg,#fff6d0,#e9b949 25%,#6e4708 50%,#e9b949 75%,#fff6d0)}
+.c2.q-mitica_arte_especial .pan{border-radius:3cqw}
+.c2 .txtc{min-height:0}.c2:not(.full) .txtc{flex:1 1 0}.c2 .pie,.c2 .cab,.c2 .stats{flex-shrink:0}.c2 .efe{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.c2.q-despertar .txtc,.c2.q-mitica .txtc{flex:0 0 auto}
+@container (max-width:240px){.c2:not(.full) .ven{aspect-ratio:1/.95}.c2.q-despertar .ven,.c2.q-mitica .ven{aspect-ratio:auto}}
+.c2 .cnt{position:absolute;right:4%;top:15%;z-index:9;background:#000c;border:.6cqw solid #fff6;border-radius:99px;font-family:Lilita,system-ui;font-size:7cqw;color:#fff;padding:.4cqw 3cqw}
+.c2 .nueva{position:absolute;left:50%;top:-.5%;transform:translateX(-50%);z-index:9;background:#34d399;color:#063;font-family:Lilita,system-ui;font-size:6cqw;padding:.6cqw 3.5cqw;border-radius:0 0 3cqw 3cqw;letter-spacing:.3cqw}
+/* ===== cartas de temporada: Navidad ===== */
+.c2.navset .liston{position:absolute;z-index:7;top:6.5cqw;right:-9cqw;transform:rotate(38deg);width:46cqw;text-align:center;
+  font-family:Lilita,system-ui;font-size:3.6cqw;letter-spacing:.4cqw;color:#fff;padding:.8cqw 0;background:linear-gradient(90deg,#9e1328,#e63946,#1f7a3a);box-shadow:0 .6cqw 1.2cqw #0008}
+.c2.navset .pan::after{box-shadow:inset 0 0 0 .7cqw #e63946,inset 0 0 0 1.4cqw #1f7a3a,inset 0 0 4cqw #ffd23d88!important}
+.c2.q-navidad_epica .pan::after{box-shadow:inset 0 0 0 .7cqw #ffd23d,inset 0 0 0 1.4cqw #e63946,inset 0 0 6cqw #ffd23dcc!important}
+.c2.q-navidad_ilustracion .pan::after{box-shadow:inset 0 0 0 .7cqw #9fe8ff,inset 0 0 0 1.4cqw #ffd23d,inset 0 0 7cqw #9fe8ffcc!important}
+.c2.q-navidad_ilustracion .liston{background:linear-gradient(90deg,#1b4f8f,#9fe8ff,#ffd23d)!important;color:#102040!important}

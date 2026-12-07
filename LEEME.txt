@@ -1,0 +1,10 @@
+Criaturas TCG · Tienda 3D
+=========================
+Esta carpeta es el juego completo que se publica en https://criaturas-tcg.vercel.app
+
+- index.html, styles.css ........ pantalla e interfaz
+- src/ ........................... código del juego (tienda 3D, clientes, caja, mesa, empleado)
+- datos.js, cartas2.* ............ las 206 cartas del Set Origen y su diseño
+- img/ ........................... imágenes del juego (cartas, portadas y las de la tienda 3D)
+
+Para publicar una nueva versión se usa la herramienta de Vercel desde esta carpeta.
